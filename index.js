@@ -48,9 +48,17 @@ const tipsCollection  = database.collection('tips');
     })
 
 
+    const tipCollection = client.db('gardeners').collection('tipFormData');
+
+
     app.post('/submit-tip', async(req, res) => {
-      console.log('data in server', req.body)
+      const newUser = req.body;
+      console.log('data in server', newUser)
+      const result = await tipCollection.insertOne(newUser)
+      res.send(result)
     })
+
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
