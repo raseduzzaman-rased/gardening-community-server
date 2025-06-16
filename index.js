@@ -48,6 +48,10 @@ const tipsCollection  = database.collection('tips');
     })
 
 
+    app.post('/submit-tip', async(req, res) => {
+      console.log('data in server', req.body)
+    })
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
