@@ -36,7 +36,7 @@ async function run() {
         .find({ status: "active" })
         .limit(6)
         .toArray();
-      res.send(result);
+      res.send(result)
     });
 
     app.get("/gardening-tips", async (req, res) => {
@@ -69,15 +69,13 @@ async function run() {
       res.send(result);
     });
 
-    
     const profileCollection = client.db("gardeners").collection("profile");
 
-
-    app.get('/profile', async(req, res) => {
+    app.get("/profile", async (req, res) => {
       const cursor = profileCollection.find();
       const result = await cursor.toArray();
-      res.send(result)
-    })
+      res.send(result);
+    });
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
