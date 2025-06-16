@@ -69,6 +69,16 @@ async function run() {
       res.send(result);
     });
 
+    
+    const profileCollection = client.db("gardeners").collection("profile");
+
+
+    app.get('/profile', async(req, res) => {
+      const cursor = profileCollection.find();
+      const result = await cursor.toArray();
+      res.send(result)
+    })
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
