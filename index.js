@@ -58,6 +58,11 @@ const tipsCollection  = database.collection('tips');
       res.send(result)
     })
 
+    app.get('/submit-tip', async(req, res) => {
+      const cursor = tipCollection.find();
+      const result = await cursor.toArray();
+      res.send(result)
+    })
 
 
     // Send a ping to confirm a successful connection
