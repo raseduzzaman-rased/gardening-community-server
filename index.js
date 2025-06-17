@@ -54,6 +54,7 @@ async function run() {
       res.send(result);
     });
 
+    // browse tips and my tips
     app.get("/submit-tip", async (req, res) => {
       const cursor = tipCollection.find();
       const result = await cursor.toArray();
