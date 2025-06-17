@@ -29,6 +29,7 @@ async function run() {
     const database = client.db("gardeners");
     const userCollection = database.collection("gardener");
     const tipsCollection = database.collection("tips");
+    const { ObjectId } = require("mongodb");
 
     app.get("/gardeners", async (req, res) => {
       const cursor = userCollection.find();
@@ -36,7 +37,7 @@ async function run() {
         .find({ status: "active" })
         .limit(6)
         .toArray();
-      res.send(result)
+      res.send(result);
     });
 
     app.get("/gardening-tips", async (req, res) => {
@@ -61,8 +62,6 @@ async function run() {
       res.send(result);
     });
 
-    const { ObjectId } = require("mongodb");
-
     app.get("/submit-tip/:id", async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
@@ -75,6 +74,36 @@ async function run() {
     app.get("/profile", async (req, res) => {
       const cursor = profileCollection.find();
       const result = await cursor.toArray();
+      res.send(result);
+    });
+
+    app.put("/update-tip-details/:id", async (req, res) => {
+      const id = req.params.id;
+      const updatedData = req.body;
+
+      const filter = { _id: new ObjectId(id) };
+      const updateDoc = {
+        $set: {
+          name: updatedData.name,
+          email: updatedData.email,
+          title: updatedData.title,
+          plantType: updatedData.plantType,
+          difficulty: updatedData.difficulty,
+          photo: updatedData.photo,
+          category: updatedData.category,
+          availability: updatedData.availability,
+          description: updatedData.description,
+        },
+      };
+
+      const result = await tipCollection.updateOne(filter, updateDoc);
+      res.send(result);
+    });
+
+    app.get("/update-tip-details/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await tipCollection.findOne(query);
       res.send(result);
     });
 
