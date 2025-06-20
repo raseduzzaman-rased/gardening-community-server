@@ -100,14 +100,12 @@ async function run() {
       res.send(result);
     });
 
-
-    app.delete('/my-tips/:id', async(req, res) => {
-	const id = req.params.id
-	const query = {_id: new ObjectId(id)}
-	const result = await tipCollection.deleteOne(query);
-	res.send(result)
-})
-
+    app.delete("/my-tips/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await tipCollection.deleteOne(query);
+      res.send(result);
+    });
 
     app.get("/update-tip-details/:id", async (req, res) => {
       const id = req.params.id;
